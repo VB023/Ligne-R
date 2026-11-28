@@ -1,6 +1,6 @@
 // Ne touche qu'à ses propres caches (ligne-r-*) : l'appli courses partage le même domaine.
 // Met en cache l'interface pour un lancement instantané ; les horaires ne sont jamais mis en cache.
-const CACHE = 'ligne-r-v1';
+const CACHE = 'ligne-r-v2';
 const FICHIERS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
