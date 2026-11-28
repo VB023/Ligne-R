@@ -144,15 +144,15 @@ dialog .btn.sec{background:#dfe5f3;color:#0c2350}
     <p class="aide">Les clés restent sur cet appareil (stockage local du navigateur) ; elles ne sont jamais écrites dans le dépôt GitHub.</p>
 
     <label for="f-prim">Clé API PRIM (Île-de-France Mobilités)</label>
-    <input id="f-prim" autocomplete="off" spellcheck="false">
+    <input id="f-prim" name="cle-f-prim" autocomplete="off" data-lpignore="true" spellcheck="false">
     <div class="petit">Gratuite : créer un compte sur prim.iledefrance-mobilites.fr, puis « Mon jeton d'API ».</div>
 
     <label for="f-sncf">Clé API SNCF</label>
-    <input id="f-sncf" autocomplete="off" spellcheck="false">
+    <input id="f-sncf" name="cle-f-sncf" autocomplete="off" data-lpignore="true" spellcheck="false">
     <div class="petit">Gratuite : formulaire sur numerique.sncf.com/startup/api, la clé arrive par e-mail.</div>
 
     <label for="f-proxy">Adresse du relais (facultatif)</label>
-    <input id="f-proxy" placeholder="https://ligne-r.votre-compte.workers.dev" autocomplete="off" spellcheck="false">
+    <input id="f-proxy" name="relais-url-ligne-r" type="url" inputmode="url" placeholder="https://ligne-r.votre-compte.workers.dev" autocomplete="off" data-lpignore="true" spellcheck="false">
     <div class="petit">Une adresse web commençant par https://, jamais une clé. À remplir seulement si le navigateur bloque les appels directs (source en rouge « bloqué par le navigateur »). Voir le README. Avec un relais, les clés sont stockées dans le relais et les champs ci-dessus peuvent rester vides.</div>
 
     <label class="case"><input type="checkbox" id="f-demo"> Mode démo (horaires fictifs, pour essayer l'affichage)</label>
