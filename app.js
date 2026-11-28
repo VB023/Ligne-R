@@ -17,6 +17,16 @@ const DEFAUTS = {
 const ECART_MIN = 2;  // minutes d'écart à partir desquelles on signale un désaccord
 
 let cfg = chargerReglages();
+const relaisValide = (u) => /^https:\/\/[^\s\/]+\.[^\s]+$/i.test(u || '');
+// Un jeton collé par erreur dans « Adresse du relais » envoyait toutes les requêtes vers GitHub (404) :
+// on le récupère comme clé PRIM et on vide le champ.
+function reparerRelais() {
+  if (!cfg.proxy || relaisValide(cfg.proxy)) return false;
+  if (!cfg.primKey && !/\s|\//.test(cfg.proxy)) cfg.primKey = cfg.proxy;
+  cfg.proxy = '';
+  return true;
+}
+if (reparerRelais()) enregistrerReglages();
 let minuteur = null;
 let enCours = false;
 
@@ -75,6 +85,7 @@ async function getJSON(url, headers) {
   } finally { clearTimeout(t); }
   if (r.status === 401 || r.status === 403) throw new Error('clé refusée (' + r.status + ')');
   if (r.status === 429) throw new Error('quota du jour atteint');
+  if (r.status === 404 && cfg.proxy) throw new Error('relais introuvable (404) : vérifier son adresse dans les réglages');
   if (!r.ok) throw new Error('erreur ' + r.status);
   return r.json();
 }
@@ -380,6 +391,7 @@ $('#reglages').addEventListener('close', () => {
   cfg.primKey = $('#f-prim').value.trim();
   cfg.sncfKey = $('#f-sncf').value.trim();
   cfg.proxy = $('#f-proxy').value.trim();
+  reparerRelais();
   cfg.demo = $('#f-demo').checked;
   cfg.zdc = $('#f-zdc').value.trim().replace(/\D/g, '');
   cfg.ligne = $('#f-ligne').value.trim() || DEFAUTS.ligne;
